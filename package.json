@@ -1,0 +1,19 @@
+{
+  "name": "world-the-last-nation",
+  "version": "0.1.0",
+  "description": "WORLD: THE LAST NATION — persistent multiplayer geopolitical and economic strategy game (MVP)",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node --no-warnings src/server.ts",
+    "dev": "TICK_MS=60000 WORK_COOLDOWN_MS=20000 node --no-warnings --watch src/server.ts",
+    "seed": "node --no-warnings scripts/seed.ts",
+    "tick": "node --no-warnings scripts/tick.ts",
+    "test": "node --no-warnings --test \"tests/*.test.ts\"",
+    "load-test": "node --no-warnings scripts/load-test.ts"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
