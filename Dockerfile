@@ -11,6 +11,5 @@ COPY scripts ./scripts
 RUN mkdir -p /app/data
 ENV DB_PATH=/app/data/world.db PORT=3000
 EXPOSE 3000
-VOLUME ["/app/data"]
-HEALTHCHECK --interval=30s --timeout=5s CMD wget -qO- http://127.0.0.1:3000/api/health || exit 1
+# Data lives in /app/data: mount a persistent volume there (Railway volume, docker-compose volume).
 CMD ["node", "--no-warnings", "src/server.ts"]
