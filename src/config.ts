@@ -7,6 +7,10 @@ function num(name: string, def: number): number {
   return n;
 }
 
+// On Railway (or behind any HTTPS proxy host) these defaults are switched on automatically.
+const onRailway = !!process.env.RAILWAY_ENVIRONMENT;
+const flag = (name: string, def: boolean) => process.env[name] === undefined ? def : process.env[name] === 'true';
+
 export const config = {
   port: num('PORT', 3000),
   host: process.env.HOST || '0.0.0.0',
@@ -22,7 +26,7 @@ export const config = {
   startingWallet: num('STARTING_WALLET_WCU', 500) * 100,
   marketFeeBps: num('MARKET_FEE_BPS', 100), // 1%
   maxOpenOrders: num('MAX_OPEN_ORDERS', 20),
-  secureCookies: process.env.SECURE_COOKIES === 'true',
-  trustProxy: process.env.TRUST_PROXY === 'true',
+  secureCookies: flag('SECURE_COOKIES', onRailway),
+  trustProxy: flag('TRUST_PROXY', onRailway),
   disableScheduler: process.env.DISABLE_SCHEDULER === 'true',
 };
